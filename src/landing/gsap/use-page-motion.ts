@@ -12,13 +12,6 @@ function ensureRegistered() {
   registered = true;
 }
 
-function reducedMotionActive(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
 /** Root GSAP motion hook matching CMS-SITE template-engine (prefers-reduced-motion, revert, ScrollTrigger.refresh). */
 export function usePageMotion(rootRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -26,9 +19,8 @@ export function usePageMotion(rootRef: RefObject<HTMLElement | null>) {
     if (!root) return;
 
     ensureRegistered();
-    if (reducedMotionActive()) return;
-
-    const ctx = gsap.context(() => {
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
       const reveals = root.querySelectorAll<HTMLElement>("[data-reveal]");
       reveals.forEach((el) => {
         const dir = el.dataset.reveal;
@@ -46,7 +38,7 @@ export function usePageMotion(rootRef: RefObject<HTMLElement | null>) {
           clearProps: "transform",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
+            start: "top bottom",
             once: true,
           },
         });
@@ -60,7 +52,7 @@ export function usePageMotion(rootRef: RefObject<HTMLElement | null>) {
     return () => {
       window.removeEventListener("load", refresh);
       window.clearTimeout(refreshTimer);
-      ctx.revert();
+      motion.revert();
     };
   }, [rootRef]);
 }
