@@ -1,4 +1,14 @@
 export const ui = {
+  key_text: "text",
+  key_action: "action",
+  blue: "var(--blue)",
+  paper: "var(--paper)",
+  displayFont: "var(--display)",
+  monoFont: "var(--mono)",
+  middle: "middle",
+  end: "end",
+  tapeLeft: "M220 126h84q-5 21 0 42h-84z",
+  tapeRight: "M340 126h-84q5 21 0 42h84z",
   "key_value": "",
   "key_assets": "/assets/",
   "key_webp": ".webp",
@@ -24,3 +34,11 @@ export const ui = {
   "key_assets_studio_webp": "/assets/studio.webp",
   "key_answer": "answer-"
 } as const;
+
+export function translate(x: number, y: number) {
+  return `translate(${x} ${y})`;
+}
+
+export function rotate(degrees: number) {
+  return `rotate(${degrees})`;
+}

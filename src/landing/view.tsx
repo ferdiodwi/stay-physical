@@ -33,7 +33,7 @@ function Header() {
           <Image src={ui.key_assets_logo_jpg} alt={pageCopy.label_value} width={56} height={56} unoptimized/>
           <span {...copySlot(copyFields.text_stay_physical)}>{pageCopy.text_stay_physical}<small {...copySlot(copyFields.text_record_store)}>{pageCopy.text_record_store}</small></span>
         </LandingLink>
-        <button ref={toggle} className="menu-toggle" aria-expanded={expanded} aria-controls={ui.key_nav} onClick={() => setExpanded(!expanded)}>{expanded ? <X /> : <Menu />}{pageCopy.text_menu}</button>
+        <button ref={toggle} className="menu-toggle" data-cms-ignore aria-expanded={expanded} aria-controls={ui.key_nav} onClick={() => setExpanded(!expanded)}>{expanded ? <X /> : <Menu />}{pageCopy.text_menu}</button>
         <nav id="nav" aria-label={pageCopy.label_navigasi_utama} className={expanded ? ui.key_expanded : ui.key_value}>
           {navigation.map(([id, label]) => (<LandingLink key={id} href={(ui.key_value_5 + id + ui.key_value)} onClick={() => setExpanded(false)}>{label}</LandingLink>))}
           <LandingLink className="mobile-instagram" href={instagram} target="_blank" rel="noreferrer" onClick={() => setExpanded(false)}>
@@ -65,7 +65,7 @@ function Hero({ block }: Props) {
           {location}
         </div>
         <h1>
-          <span>{first}{pageCopy.text_value_2}</span>
+          <span>{first + pageCopy.text_value_2}</span>
           <span>{second}</span>
         </h1>
         <p lang={ui.key_en} {...copySlot(copyFields.text_physical_music_for_people_who_love_the_sound_)}>{pageCopy.text_physical_music_for_people_who_love_the_sound_}</p>
@@ -81,18 +81,18 @@ function Culture({ block }: Props) {
   const { rituals, dataSlot } = useLandingContent();
   return (
     <>
-      <h2 {...dataSlot(block, "title")}>{block.title}</h2>
+      <h2 {...dataSlot(block, ui.key_title)}>{readField(block, ui.key_title)}</h2>
       <div className="rituals">
         {rituals.map((item, index) => (
           <figure key={item.image} {...revealUp(index * 0.06)}>
             <div className="photo">
-              <Image src={`/assets/${item.image}.webp`} fill alt={item.alt}
+              <Image src={ui.key_assets + item.image + ui.key_webp} fill alt={item.alt}
                 sizes="(min-width: 760px) 36vw, 90vw" />
             </div>
             <figcaption>
               <span className="mono">{twoDigitStep(undefined, index)}</span>
-              <h3 {...dataSlot(item, "title")}>{item.title}</h3>
-              <p {...dataSlot(item, "text")}>{item.text}</p>
+              <h3 {...dataSlot(item, ui.key_title)}>{readField(item, ui.key_title)}</h3>
+              <p {...dataSlot(item, ui.key_text)}>{item.text}</p>
             </figcaption>
           </figure>
         ))}
@@ -120,7 +120,7 @@ function Order({ block }: Props) {
     const { steps, instagram, copy, copySlot, dataSlot } = useLandingContent();
     return (<>
       <div className="between">
-        <h2 {...dataSlot(block, "title")}>{block.title}</h2>
+        <h2 {...dataSlot(block, ui.key_title)}>{readField(block, ui.key_title)}</h2>
         <LandingLink className="line-link" href={instagram} target="_blank" rel="noreferrer" {...copySlot(copyFields.text_latest)}>
           {copy.text_latest}<ArrowUpRight />
         </LandingLink>
@@ -182,7 +182,7 @@ function Footer() {
 }
 const views: Record<string, ComponentType<Props>> = {
     home: Hero, culture: Culture, about: About, sides: TapeSides,
-    genres: ({ block }) => <Filmstrip title={block.title!} showGenres />,
+    genres: ({ block }) => <Filmstrip title={readField(block, ui.key_title)!} showGenres />,
     gallery: ({ block }) => <Filmstrip title={readField(block, ui.key_title)!}/>,
     order: Order, faq: FAQ, contact: Contact,
 };

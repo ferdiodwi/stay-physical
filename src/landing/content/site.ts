@@ -54,12 +54,14 @@ export const site = {
                   "sides": [
                     {
                       "label": "Side A",
+                      "letter": "A",
                       "title": "The Sound.",
                       "text": "Ada desis tipis sebelum musik mulai. Di sela dua lagu, suara itu muncul lagi. Dari situ kita tahu pitanya masih berputar.",
                       "action": "Balik ke sisi B"
                     },
                     {
                       "label": "Side B",
+                      "letter": "B",
                       "title": "The Stories.",
                       "text": "Nama yang ditulis kecil di pojok sampul. Judul lagu yang dicoret lalu ditulis ulang. Setiap kaset menyimpan sedikit cerita orang yang pernah memutarnya.",
                       "action": "Balik ke sisi A"
@@ -168,7 +170,7 @@ export const site = {
                     "slug": "stay-physical",
                     "category": "Record store",
                     "description": "Less Scroll, More Spin.",
-                    "preview_image_url": "/assets/mixtapes.webp",
+                    "preview_image_url": "assets/media/assets/mixtapes.webp",
                     "pages": [
                       {
                         "title": "Stay Physical",

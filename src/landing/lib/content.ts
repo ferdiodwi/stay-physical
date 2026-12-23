@@ -47,7 +47,7 @@ export function LandingContentProvider({ section, block, children }: { section?:
     }
     const structure = data as unknown as { pageLayout?: { key: string; is_active?: boolean }[]; site?: { pages?: { sections?: { type?: string; is_active?: boolean }[] }[] } };
     const sections = structure.pageLayout ?? structure.site?.pages?.flatMap(page => page.sections ?? []) ?? [];
-    const active = new Map(sections.map(section => ["key" in section ? section.key : section.type, section.is_active !== false]));
+    const active = new Map(sections.map(section => ["key" in section ? section.key : section.type, section.is_active !== false] as const));
     return { ...data, copy,
       resolveHref(href: string) {
         if (!href.startsWith("#")) return href;

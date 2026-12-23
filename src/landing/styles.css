@@ -533,6 +533,13 @@ input:where([type='button'], [type='reset'], [type='submit']),.template-stay-phy
 .template-stay-physical .nav-actions .cta { min-height: 45px; gap: 18px; padding-inline: 18px; font-size: 14px; }
 .template-stay-physical .menu-toggle { display: none; }
 .template-stay-physical .masthead .mobile-instagram { display: none; }
+/* Leave room for the collapsed editor toolbar in CMS preview. */
+.cms-edit-surface:has(> button[data-cms-ignore][aria-expanded="false"]) .template-stay-physical .masthead .wrap {
+  padding-right: max(0px, 126px - 4vw);
+}
+@media (max-width: 375px) {
+  .cms-edit-surface:has(> button[data-cms-ignore][aria-expanded="false"]) .template-stay-physical .brand img { display: none; }
+}
 
 .template-stay-physical :is(#home, #about, #contact, #faq) .wrap {
   display: grid;

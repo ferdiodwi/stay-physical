@@ -30,7 +30,7 @@ export function Cover() {
         }}>
       {slides.map(([image, description], index) => (<Image key={image} src={(ui.key_assets + image + ui.key_webp)} alt={description} fill sizes="(min-width: 760px) 51vw, 94vw" preload={index === 0} aria-hidden={active !== index}/>))}
       <div className="slide-controls">
-        <span className="mono" aria-live={ui.key_polite}>{pageCopy.text_0}{active + 1}{pageCopy.text_0_2}{slides.length}</span>
+        <span className="mono" aria-live={ui.key_polite} data-cms-ignore>{pageCopy.text_0 + (active + 1) + pageCopy.text_0_2 + slides.length}</span>
         <Arrows move={move} label={pageCopy.label_foto}/>
       </div>
     </div>);
