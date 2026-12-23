@@ -13,7 +13,7 @@ function ensureRegistered() {
 }
 
 /** Root GSAP motion hook matching CMS-SITE template-engine (prefers-reduced-motion, revert, ScrollTrigger.refresh). */
-export function usePageMotion(rootRef: RefObject<HTMLElement | null>) {
+export function useLandingMotion(rootRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
