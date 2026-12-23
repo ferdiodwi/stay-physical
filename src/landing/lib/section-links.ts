@@ -1,8 +1,8 @@
 export const anchorSections: Record<string, string> = {
   "home": "home",
-  "collection": "collection",
+  "culture": "culture",
   "about": "about",
-  "featured": "featured",
+  "sides": "sides",
   "genres": "genres",
   "gallery": "gallery",
   "order": "order",

@@ -6,7 +6,6 @@ import { ui } from "../lib/ui";
 import { LandingImage as Image } from "../lib/image";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import type { OpenCatalog } from "./catalog";
 function Arrows({ move, label, first, last }: {
     move: (direction: number) => void;
     label: string;
@@ -36,16 +35,12 @@ export function Cover() {
       </div>
     </div>);
 }
-export function Filmstrip({ title, open }: {
-    title: string;
-    open?: OpenCatalog;
-}) {
+export function Filmstrip({ title, showGenres = false }: { title: string; showGenres?: boolean }) {
     const { gallery, genres, instagram, copy: pageCopy, copySlot } = useLandingContent();
     const track = useRef<HTMLDivElement>(null);
     const drag = useRef<{
         x: number;
         offset: number;
-        moved: boolean;
     } | null>(null);
     const [edges, setEdges] = useState({ first: true, last: false });
     function move(direction: number) {
@@ -56,7 +51,7 @@ export function Filmstrip({ title, open }: {
     return (<>
       <div className="between">
         <h2>{title}</h2>
-        <Arrows move={move} label={open ? pageCopy.ui_genre : pageCopy.ui_galeri} {...edges}/>
+        <Arrows move={move} label={showGenres ? pageCopy.ui_genre : pageCopy.ui_galeri} {...edges}/>
       </div>
       <div className="track" ref={track} tabIndex={0} role="region" aria-label={title} onScroll={event => {
             const node = event.currentTarget;
@@ -64,7 +59,7 @@ export function Filmstrip({ title, open }: {
         }} onPointerDown={event => {
             drag.current = null;
             if (event.pointerType === ui.key_mouse && event.button === 0) {
-                drag.current = { x: event.clientX, offset: event.currentTarget.scrollLeft, moved: false };
+                drag.current = { x: event.clientX, offset: event.currentTarget.scrollLeft };
             }
         }} onPointerMove={event => {
             if (!drag.current || !event.buttons)
@@ -72,23 +67,19 @@ export function Filmstrip({ title, open }: {
             const dx = drag.current.x - event.clientX;
             if (Math.abs(dx) > 4) {
                 event.currentTarget.setPointerCapture(event.pointerId);
-                drag.current.moved = true;
                 event.currentTarget.scrollLeft = drag.current.offset + dx;
             }
-        }} onClickCapture={event => {
-            if (event.detail && drag.current?.moved)
-                event.stopPropagation();
         }}>
-        {open ? genres.map(genre => (<button key={genre} onClick={() => open({ genre })}>
+        {showGenres ? genres.map(genre => (<figure className="genre" key={genre}>
             <span className="photo">
               <Image draggable={false} fill alt={pageCopy.label_value} src={(ui.key_assets + genre.toLowerCase() + ui.key_webp)} sizes="(min-width: 760px) 24vw, 65vw"/>
             </span>
-            <span>{genre} <ArrowUpRight /></span>
-          </button>)) : gallery.map(([image, description]) => (<div key={image} className="photo" data-reveal="up">
+            <figcaption>{genre}</figcaption>
+          </figure>)) : gallery.map(([image, description]) => (<div key={image} className="photo" data-reveal="up">
             <Image draggable={false} fill alt={description} src={(ui.key_assets + image + ui.key_webp)} sizes="(min-width: 760px) 44vw, 86vw"/>
           </div>))}
       </div>
-      {!open && <LandingLink className="line-link" href={instagram} target="_blank" rel="noreferrer" {...copySlot(copyFields.text_follow_stay_physical)}>{pageCopy.text_follow_stay_physical}<ArrowUpRight />
+      {!showGenres && <LandingLink className="line-link" href={instagram} target="_blank" rel="noreferrer" {...copySlot(copyFields.text_follow_stay_physical)}>{pageCopy.text_follow_stay_physical}<ArrowUpRight />
       </LandingLink>}
     </>);
 }

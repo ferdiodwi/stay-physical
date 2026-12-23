@@ -31,76 +31,38 @@ export const site = {
                     "Pop",
                     "Indie"
                   ],
-                  "tapes": [
+                  "rituals": [
                     {
-                      "artist": "Dewa 19",
-                      "album": "Cintailah Cinta",
-                      "image": "dewa",
-                      "genres": [
-                        "Rock",
-                        "Pop"
-                      ],
-                      "condition": "Bekas, sangat baik",
-                      "sold": true,
-                      "post": "Dg75ACwTq8q"
+                      "image": "tape",
+                      "alt": "Kaset dengan label tulisan tangan di samping kotaknya",
+                      "title": "Pick a tape.",
+                      "text": "Pilih satu album dari rak. Buka kotaknya, bentangkan lipatan sampulnya, lalu baca siapa saja yang ikut membuat rekaman itu."
                     },
                     {
-                      "artist": "Swami",
-                      "album": "Swami",
-                      "image": "swami",
-                      "genres": [
-                        "Rock"
-                      ],
-                      "condition": "Bekas, cukup baik",
-                      "sold": true,
-                      "post": "Dg74pzET51c"
+                      "image": "player",
+                      "alt": "Tangan memasukkan kaset biru ke pemutar pita",
+                      "title": "Press play.",
+                      "text": "Masukkan kaset sampai terdengar klik. Ada jeda beberapa detik sebelum nada pertama masuk."
                     },
                     {
-                      "artist": "Iwan Fals",
-                      "album": "Tembang Cinta",
-                      "image": "iwan",
-                      "genres": [
-                        "Pop"
-                      ],
-                      "condition": "Bekas, sangat baik",
-                      "sold": true,
-                      "post": "Dg74fcpz1rE"
+                      "image": "listen",
+                      "alt": "Mendengarkan musik dengan pemutar kaset portabel",
+                      "title": "Stay for the last song.",
+                      "text": "Biarkan urutannya membawa kamu dari satu lagu ke lagu berikutnya. Kadang lagu favorit justru ada di penghujung sisi B."
+                    }
+                  ],
+                  "sides": [
+                    {
+                      "label": "Side A",
+                      "title": "The Sound.",
+                      "text": "Ada desis tipis sebelum musik mulai. Di sela dua lagu, suara itu muncul lagi. Dari situ kita tahu pitanya masih berputar.",
+                      "action": "Balik ke sisi B"
                     },
                     {
-                      "artist": "Green Day",
-                      "album": "International Superhits!",
-                      "image": "green-day",
-                      "genres": [
-                        "Punk",
-                        "Alternative"
-                      ],
-                      "condition": "Bekas, sangat baik",
-                      "price": 60000,
-                      "post": "DgXrZBZTH9n"
-                    },
-                    {
-                      "artist": "Red Hot Chili Peppers",
-                      "album": "By the Way",
-                      "image": "by-the-way",
-                      "genres": [
-                        "Alternative",
-                        "Rock"
-                      ],
-                      "condition": "Bekas, sangat baik",
-                      "price": 60000,
-                      "post": "DgXrGaqTTit"
-                    },
-                    {
-                      "artist": "Red Hot Chili Peppers",
-                      "album": "Greatest Hits",
-                      "image": "greatest-hits",
-                      "genres": [
-                        "Rock",
-                        "Alternative"
-                      ],
-                      "condition": "Bekas, sangat baik",
-                      "price": 60000,
-                      "post": "DgXq3xUzamb"
+                      "label": "Side B",
+                      "title": "The Stories.",
+                      "text": "Nama yang ditulis kecil di pojok sampul. Judul lagu yang dicoret lalu ditulis ulang. Setiap kaset menyimpan sedikit cerita orang yang pernah memutarnya.",
+                      "action": "Balik ke sisi A"
                     }
                   ],
                   "slides": [
@@ -119,56 +81,56 @@ export const site = {
                   ],
                   "gallery": [
                     [
-                      "listen",
-                      "Memilih kaset untuk pemutar portabel"
+                      "collection",
+                      "Barisan koleksi kaset pita"
                     ],
                     [
                       "stereo",
                       "Radio kaset Panasonic di dekat jendela"
                     ],
                     [
-                      "collection",
-                      "Barisan koleksi kaset pita"
+                      "listen",
+                      "Memilih kaset untuk pemutar portabel"
                     ],
                     [
                       "store",
                       "Rak album dan poster di toko musik independen"
                     ],
                     [
-                      "player",
-                      "Memasukkan kaset ke dalam tape deck"
+                      "deck",
+                      "Detail panel pemutar kaset vintage"
                     ],
                     [
-                      "tape",
-                      "Kaset kompilasi dengan label tulisan tangan"
+                      "shelf",
+                      "Deretan sampul kaset di rak"
                     ]
                   ],
                   "steps": [
                     [
                       "Find Your Tape",
-                      "Telusuri koleksi dan pilih album yang ingin kamu dengar."
+                      "Lihat unggahan terbaru di Instagram @stay.physical_ dan pilih album yang ingin kamu dengar."
                     ],
                     [
                       "Confirm Availability",
-                      "Kirim judul album atau foto kaset lewat DM untuk mengecek stok dan kondisi."
+                      "Kirim unggahannya lewat DM untuk menanyakan ketersediaan dan kondisi kaset."
                     ],
                     [
                       "Arrange Your Order",
-                      "Sepakati harga, cara pembayaran, dan pengiriman dengan kami lewat DM."
+                      "Lanjutkan percakapan di DM untuk menyepakati pembayaran dan pengiriman."
                     ]
                   ],
                   "questions": [
                     [
-                      "Bagaimana cara cek kondisi kaset?",
-                      "Buka detail album untuk melihat keterangan kondisi dari unggahan toko. Untuk detail suara, pita, atau sampul, tanyakan langsung lewat DM."
+                      "Di mana saya bisa melihat rilisan terbaru?",
+                      "Kami membagikan rilisan lewat Instagram @stay.physical_. Kalau ada yang menarik, kirim unggahannya ke kami lewat DM."
                     ],
                     [
-                      "Apakah semua kaset di sini masih tersedia?",
-                      "Kaset yang sudah terjual ditandai “Laku”. Untuk judul lainnya, konfirmasikan stok terbaru lewat DM sebelum memesan."
+                      "Bagaimana cara mengecek kondisi kaset?",
+                      "Sebutkan judulnya lewat DM dan tanyakan bagian yang ingin kamu cek, seperti suara, kondisi pita, atau kelengkapan sampul."
                     ],
                     [
-                      "Bagaimana cara memesan?",
-                      "Pilih kaset, lalu tekan “Message on Instagram”. Kirim nama artis dan judul album ke @stay.physical_ untuk melanjutkan pesanan."
+                      "Bisa tanya soal album yang belum saya temukan?",
+                      "Kirim nama musisi dan judul album yang kamu cari ke @stay.physical_. Kalau ada beberapa versi, sertakan foto sampul yang kamu maksud."
                     ],
                     [
                       "Apa saja pilihan pengirimannya?",
@@ -185,16 +147,16 @@ export const site = {
                       "Home"
                     ],
                     [
-                      "collection",
-                      "Collection"
+                      "culture",
+                      "Culture"
                     ],
                     [
                       "about",
                       "About"
                     ],
                     [
-                      "order",
-                      "How to Order"
+                      "gallery",
+                      "Gallery"
                     ],
                     [
                       "contact",
@@ -224,11 +186,11 @@ export const site = {
                             ]
                           },
                           {
-                            "type": "collection",
+                            "type": "culture",
                             "order": 1,
                             "blocks": [
                               {
-                                "title": "New Arrivals"
+                                "title": "The Analog Experience"
                               }
                             ]
                           },
@@ -237,7 +199,7 @@ export const site = {
                             "order": 2,
                             "blocks": [
                               {
-                                "title": "Find Your Sound"
+                                "title": "Music Across Genres"
                               }
                             ]
                           },
@@ -251,11 +213,11 @@ export const site = {
                             ]
                           },
                           {
-                            "type": "featured",
+                            "type": "sides",
                             "order": 4,
                             "blocks": [
                               {
-                                "title": "Selected for Your Rotation"
+                                "title": "Side A / Side B"
                               }
                             ]
                           },
@@ -264,7 +226,7 @@ export const site = {
                             "order": 5,
                             "blocks": [
                               {
-                                "title": "Life Sounds Better on Tape."
+                                "title": "Inside Stay Physical"
                               }
                             ]
                           },
@@ -273,7 +235,7 @@ export const site = {
                             "order": 6,
                             "blocks": [
                               {
-                                "title": "Find It. Play It. Keep It."
+                                "title": "How to Get Your Tapes"
                               }
                             ]
                           },
@@ -303,15 +265,7 @@ export const site = {
                 "copy": {
                   "label_skip_link": "Lewati ke konten utama",
                   "label_value": "",
-                  "text_value": " · ",
-                  "text_collection": " Collection",
-                  "text_collection_2": "Collection",
-                  "label_tutup_katalog": "Tutup katalog",
                   "text_message_on_instagram": "Message on Instagram ",
-                  "text_lihat_unggahan_asli": "Lihat unggahan asli",
-                  "label_cari_artis_album_atau_genre": "Cari artis, album, atau genre",
-                  "text_belum_ada_kaset_yang_cocok_coba_kata_lain_ata": "Belum ada kaset yang cocok. Coba kata lain atau tanyakan judulnya lewat DM.",
-                  "text_lihat_semua_kaset": "Lihat semua kaset",
                   "text_0": "0",
                   "text_0_2": " / 0",
                   "label_foto": "Foto",
@@ -320,13 +274,12 @@ export const site = {
                   "text_record_store": "Record Store",
                   "text_menu": " Menu",
                   "label_navigasi_utama": "Navigasi utama",
-                  "label_cari_kaset": "Cari kaset",
-                  "text_browse_collection": "Browse Collection ",
+                  "text_visit_instagram": "Visit Instagram",
                   "text_value_2": ".",
                   "text_physical_music_for_people_who_love_the_sound_": "Physical music for people who love the sound, the stories, and the ritual.",
-                  "text_explore_collection": "Explore Collection ",
+                  "text_discover": "Discover Stay Physical",
                   "text_about_us": "About Us",
-                  "text_view_all_collection": "View All Collection ",
+                  "text_latest": "Explore Latest Drops",
                   "label_pemutar_pita_di_antara_koleksi_musik": "Pemutar pita di antara koleksi musik",
                   "text_stay_physical_record_store": "Stay Physical Record Store",
                   "text_di_jember_kami_mengumpulkan_kaset_pita_untuk_": "Di Jember, kami mengumpulkan kaset pita untuk mereka yang masih suka membaca lirik di lipatan sampul sambil mendengarkan satu album penuh.",
@@ -338,13 +291,6 @@ export const site = {
                   "label_kembali_ke_atas": "Kembali ke atas",
                   "text_2026_stay_physical_record_store": "© 2026 Stay Physical Record Store",
                   "text_instagram": "Instagram ",
-                  "ui_laku": "Laku",
-                  "ui_rp": "Rp",
-                  "ui_tanya_harga": "Tanya harga",
-                  "ui_kaset": "Kaset ",
-                  "ui_kaset_ini_sudah_terjual_tanyakan_judul_serupa": "Kaset ini sudah terjual. Tanyakan judul serupa lewat DM.",
-                  "ui_konfirmasi_stok_dan_harga_terbaru_lewat_dm": "Konfirmasi stok dan harga terbaru lewat DM.",
-                  "ui_semua": "Semua",
                   "ui_sebelumnya": " sebelumnya",
                   "ui_berikutnya": " berikutnya",
                   "ui_genre": "Genre",
@@ -352,14 +298,9 @@ export const site = {
                 },
                 "assets": {
                   "image_001": "assets/media/assets/alternative.webp",
-                  "image_002": "assets/media/assets/by-the-way.webp",
                   "image_003": "assets/media/assets/collection.webp",
                   "image_004": "assets/media/assets/deck.webp",
-                  "image_005": "assets/media/assets/dewa.webp",
-                  "image_006": "assets/media/assets/greatest-hits.webp",
-                  "image_007": "assets/media/assets/green-day.webp",
                   "image_008": "assets/media/assets/indie.webp",
-                  "image_009": "assets/media/assets/iwan.webp",
                   "image_010": "assets/media/assets/listen.webp",
                   "image_011": "assets/media/assets/logo.jpg",
                   "image_012": "assets/media/assets/metal.webp",
@@ -372,7 +313,6 @@ export const site = {
                   "image_019": "assets/media/assets/stereo.webp",
                   "image_020": "assets/media/assets/store.webp",
                   "image_021": "assets/media/assets/studio.webp",
-                  "image_022": "assets/media/assets/swami.webp",
                   "image_023": "assets/media/assets/tape.webp"
                 }
               }

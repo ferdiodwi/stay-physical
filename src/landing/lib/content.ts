@@ -1,61 +1,14 @@
 "use client";
 
 import { createContext, createElement, useContext, useMemo, type ReactNode } from "react";
-import type * as Defaults from "./defaults";
+import type { site } from "../content/site";
+import type { LandingPayload } from "./helpers";
 import { mediaKeys } from "./media";
 import { anchorSections } from "./section-links";
 
-type Copy = {
-  "label_skip_link": string;
-  "label_value": string;
-  "text_value": string;
-  "text_collection": string;
-  "text_collection_2": string;
-  "label_tutup_katalog": string;
-  "text_message_on_instagram": string;
-  "text_lihat_unggahan_asli": string;
-  "label_cari_artis_album_atau_genre": string;
-  "text_belum_ada_kaset_yang_cocok_coba_kata_lain_ata": string;
-  "text_lihat_semua_kaset": string;
-  "text_0": string;
-  "text_0_2": string;
-  "label_foto": string;
-  "text_follow_stay_physical": string;
-  "text_stay_physical": string;
-  "text_record_store": string;
-  "text_menu": string;
-  "label_navigasi_utama": string;
-  "label_cari_kaset": string;
-  "text_browse_collection": string;
-  "text_value_2": string;
-  "text_physical_music_for_people_who_love_the_sound_": string;
-  "text_explore_collection": string;
-  "text_about_us": string;
-  "text_view_all_collection": string;
-  "label_pemutar_pita_di_antara_koleksi_musik": string;
-  "text_stay_physical_record_store": string;
-  "text_di_jember_kami_mengumpulkan_kaset_pita_untuk_": string;
-  "text_kadang_satu_bunyi_klik_di_ujung_sisi_a_cukup_": string;
-  "text_stay_physical_2": string;
-  "text_less_scroll_more_spin": string;
-  "label_footer": string;
-  "text_faq": string;
-  "label_kembali_ke_atas": string;
-  "text_2026_stay_physical_record_store": string;
-  "text_instagram": string;
-  "ui_laku": string;
-  "ui_rp": string;
-  "ui_tanya_harga": string;
-  "ui_kaset": string;
-  "ui_kaset_ini_sudah_terjual_tanyakan_judul_serupa": string;
-  "ui_konfirmasi_stok_dan_harga_terbaru_lewat_dm": string;
-  "ui_semua": string;
-  "ui_sebelumnya": string;
-  "ui_berikutnya": string;
-  "ui_genre": string;
-  "ui_galeri": string;
-};
-type ContentData = typeof Defaults;
+type PageExtra = (typeof site.pages)[number]["sections"][number]["blocks"][number]["extra"];
+type Copy = PageExtra["copy"];
+type ContentData = Omit<PageExtra["data"], "site"> & { site: LandingPayload };
 export type ContentSection = { id?: string };
 export type ContentBlock = { id?: string; extra?: Record<string, unknown> | null };
 type Content = ContentData & { copy: Copy; asset: (source: string) => string; resolveHref: (href: string) => string | null; dataSlot: (source: object | null | undefined, key: string) => Record<string, string>; copySlot: (key: keyof Copy) => Record<string, string>; imageSlot: (source: string, value: string) => Record<string, string> };
@@ -71,14 +24,6 @@ function decode(value: unknown, locations: WeakMap<object, string>, trail: strin
     const result = Object.fromEntries(Object.entries(value).map(([key, child]) => [key.startsWith("__local_") ? key.slice(8) : key, decode(child, locations, trail + "." + key)]));
     locations.set(result, trail);
     return result;
-  }
-  if (typeof value === "string" && /\.(price|seats)$/.test(trail)) {
-    const raw = value.trim();
-    const amount = /^(?:Rp\s*)?\d{1,3}(?:\.\d{3})+(?:,\d+)?$/i.test(raw)
-      ? raw.replace(/^Rp\s*/i, "").replace(/\./g, "").replace(",", ".")
-      : raw.replace(/^Rp\s*/i, "").replace(",", ".");
-    if (/^\d+(?:\.\d+)?$/.test(amount)) return Number(amount);
-    if (trail.endsWith(".price")) return null;
   }
   return value;
 }
