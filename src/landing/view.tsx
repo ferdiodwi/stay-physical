@@ -64,7 +64,10 @@ function Hero({ block }: Props) {
           </svg>
           {location}
         </div>
-        <h1>{first}{pageCopy.text_value_2}<br />{second}</h1>
+        <h1>
+          <span>{first}{pageCopy.text_value_2}</span>
+          <span>{second}</span>
+        </h1>
         <p lang={ui.key_en} {...copySlot(copyFields.text_physical_music_for_people_who_love_the_sound_)}>{pageCopy.text_physical_music_for_people_who_love_the_sound_}</p>
         <div className="actions">
           <LandingLink href="#culture" className="cta" {...copySlot(copyFields.text_discover)}>{pageCopy.text_discover}<ArrowRight /></LandingLink>
